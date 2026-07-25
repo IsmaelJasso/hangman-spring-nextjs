@@ -15,8 +15,10 @@ public class WordControllerTest {
 
     @Autowired
     private MockMvc mockMvc; 
-
-    // THIS IS THE CRITICAL ANNOTATION THAT FIXES YOUR ERROR
+    
+    @MockitoBean
+    private WordRepository wordRepository; 
+    
     @MockitoBean
     private WordService wordService; 
 

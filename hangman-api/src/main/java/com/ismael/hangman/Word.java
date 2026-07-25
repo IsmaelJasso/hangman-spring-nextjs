@@ -7,6 +7,9 @@ import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 import lombok.Data;
 
+/**
+ * This is a vocabulary word in the hangman database. 
+ */
 @Entity
 @Table(name = "words")
 @Data

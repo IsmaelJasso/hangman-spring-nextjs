@@ -21,3 +21,13 @@ services:
       MYSQL_PASSWORD: ${MYSQL_PASSWORD}
     depends_on:
       - mysql-db
+  hangman-frontend:
+    build:
+      context: ../hangman-ui
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"
+    environment:
+    - NEXT_PUBLIC_API_URL=http://localhost:8080/api
+    depends_on:
+      - hangman-backend
