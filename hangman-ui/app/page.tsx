@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { fetchRandomWord, Word } from "@/lib/api";
+import Keyboard from '../components/Keyboard'; 
 
 export default function Hangman(){
   const[currentWord, setCurrentWord] = useState< Word | null>(null);
@@ -11,6 +12,22 @@ export default function Hangman(){
   const[error,setError] = useState<string | null>(null);
 
   const MAX_MISTAKES = 6;
+
+  //This will handle the guessing logic with the keyboard
+  const handleGuess = (letter: string) => {
+    //If the letter was already guessed or if the game is over then it wont allow for another guess
+    if(guessedLetters.has(letter) || mistakes >= MAX_MISTAKES) return;
+
+    //This will add every guessed letter into a set to allow the function to know what has already been used
+    const newGuessedLetters = new Set(guessedLetters);
+    newGuessedLetters.add(letter);
+    setGuessedLetters(newGuessedLetters);
+
+    // This will mark the mistakes meaning if a letter is not in the word then it will increase the count
+    if(currentWord && !currentWord.spanishWord.includes(letter)){
+      setMistakes((prev) => prev + 1);
+    }
+  };
 
   //We will get a new word when starting a new game 
   const startNewGame = async () => {
@@ -62,6 +79,14 @@ export default function Hangman(){
       </p>
 
       {/*Action Buttons */}
+      <div className="mb-8">
+        <Keyboard 
+          onGuess={handleGuess} 
+          guessedLetters={guessedLetters} 
+        />
+      </div>
+
+
       <button
         onClick={startNewGame}
         className="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 transition">

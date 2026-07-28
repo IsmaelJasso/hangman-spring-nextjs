@@ -8,20 +8,31 @@ import jakarta.persistence.Table;
 import lombok.Data;
 
 /**
- * This is a vocabulary word in the hangman database. 
+ * This is a vocabulary word in the hangman game.
+ * The Entity annotation tells hibernate to map this class to the database table
+ * and the table that it is mapped to is shown by the table annotation 
  */
 @Entity
 @Table(name = "words")
 @Data
 public class Word {
 
+	/**
+	 * The ID will autoinrement to make sure that every word has a unique ID
+	 */
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long id;
 	
+	/*
+	 * This will be the word that will be guessed in the game
+	 */
 	@Column(name = "spanish_word", nullable = false)
 	private String spanishWord;
 	
+	/*
+	 * This is a hint to the player that will let them know the category of the game
+	 */
 	@Column(nullable = false)
 	private String category;
 	

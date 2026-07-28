@@ -10,8 +10,10 @@ services:
       MYSQL_DATABASE: spanish_hangman
     ports:
       - "3306:3306"	
+
   hangman-backend:
-    build: .
+    build: 
+      context: ./hangman-api
     container_name: hangman-api
     restart: always
     ports:
@@ -21,13 +23,14 @@ services:
       MYSQL_PASSWORD: ${MYSQL_PASSWORD}
     depends_on:
       - mysql-db
+
   hangman-frontend:
     build:
-      context: ../hangman-ui
+      context: ./hangman-ui
       dockerfile: Dockerfile
     ports:
       - "3000:3000"
     environment:
-    - NEXT_PUBLIC_API_URL=http://localhost:8080/api
+      - NEXT_PUBLIC_API_URL=http://localhost:8080/api
     depends_on:
       - hangman-backend

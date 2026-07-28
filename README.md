@@ -16,16 +16,16 @@ Currently in development, this project demonstrates a decoupled architecture whe
 * **Containerized Environment:** The entire application stack (UI, API, and Database) runs in isolated Docker containers, communicating across a custom Docker network.
 * **CORS Configuration:** Securely handles cross-origin requests between the Next.js client and the Spring Boot server.
 
+
 ## How to Run Locally
 
-You don't need Node or Java installed on your machine to run this—just Docker.
+You don't need Node or Java installed on your machine to run this—just Docker. The multi-stage Docker build will automatically download dependencies and compile the backend for you.
 
 1. Clone the repository.
-2. Navigate to the `hangman-api` directory.
-3. Copy `.env.example` to a new file named `.env` and add your secure local MySQL password.
-4. Run the following command to build and start the entire application stack (Database, Spring Boot API, and Next.js UI):
+2. In the root directory, copy the `.env.example` file to a new file named `.env` and add your secure local MySQL password.
+3. Run the following command from the root directory to build and start the entire application stack (Database, Spring Boot API, and Next.js UI):
    ```bash
-   docker-compose up --build -d
+   docker compose up --build -d
    
 API random word: http://localhost:8080/api/words/random
 
