@@ -1,0 +1,48 @@
+
+
+services:
+  mysql-db:
+    image: mysql:8.0
+    container_name: hangman-mysql
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_PASSWORD}
+      MYSQL_DATABASE: spanish_hangman
+    ports:
+      - "3306:3306"	
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h localhost -u root -p$$MYSQL_PASSWORD"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  hangman-backend:
+    build: 
+      context: ./hangman-api
+    container_name: hangman-api
+    restart: always
+    ports:
+      - "8080:8080"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql-db:3306/spanish_hangman?createDatabaseIfNotExist=true
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+    depends_on:
+      mysql-db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q --spider http://localhost:8080/api/words/random || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+
+  hangman-frontend:
+    build:
+      context: ./hangman-ui
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"
+    environment:
+      - NEXT_PUBLIC_API_URL=/api
+    depends_on:
+      hangman-backend:
+        condition: service_healthy
