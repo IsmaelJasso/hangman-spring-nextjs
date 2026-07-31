@@ -3,9 +3,10 @@
 interface KeyboardProps {
     onGuess: (letter: string) => void;
     guessedLetters: Set<string>;
+    disabled: boolean;
 }
 
-export default function Keyboard({onGuess, guessedLetters}: KeyboardProps) {
+export default function Keyboard({onGuess, guessedLetters, disabled}: KeyboardProps) {
     const alphabet = ['A','B','C','D','E','F','G','H','I','J',
         'K','L','M','N','Ñ','O','P','Q','R','S','T','U',
         'V','W','X','Y','Z'
@@ -18,7 +19,7 @@ export default function Keyboard({onGuess, guessedLetters}: KeyboardProps) {
                 return (
                     <button
                         key={letter}
-                        disabled={isGuessed}
+                        disabled={isGuessed || disabled}
                         onClick = {() => onGuess(letter)}
                         className ={`w-12 h-12 text-lg font-bold rounded border-2 transition-colors ${
                             isGuessed

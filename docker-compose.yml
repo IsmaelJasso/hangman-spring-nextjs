@@ -1,4 +1,4 @@
-version: '3.8'
+
 
 services:
   mysql-db:
@@ -10,6 +10,11 @@ services:
       MYSQL_DATABASE: spanish_hangman
     ports:
       - "3306:3306"	
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h localhost -u root -p$$MYSQL_PASSWORD"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
 
   hangman-backend:
     build: 
@@ -22,7 +27,13 @@ services:
       SPRING_DATASOURCE_URL: jdbc:mysql://mysql-db:3306/spanish_hangman?createDatabaseIfNotExist=true
       MYSQL_PASSWORD: ${MYSQL_PASSWORD}
     depends_on:
-      - mysql-db
+      mysql-db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q --spider http://localhost:8080/api/words/random || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
 
   hangman-frontend:
     build:
@@ -31,6 +42,7 @@ services:
     ports:
       - "3000:3000"
     environment:
-      - NEXT_PUBLIC_API_URL=http://localhost:8080/api
+      - NEXT_PUBLIC_API_URL=/api
     depends_on:
-      - hangman-backend
+      hangman-backend:
+        condition: service_healthy
