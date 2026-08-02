@@ -12,9 +12,10 @@ Currently in development, this project demonstrates a decoupled architecture whe
 
 ## Current Features
 * **Automated Database Seeding:** On startup, the Spring Boot backend automatically parses a local `SpanishWords.txt` file and populates the MySQL database with valid, length-filtered words.
-* **RESTful API:** Exposes a `/api/words/random` endpoint that serves serialized JSON word entities to the client.
-* **Containerized Environment:** The entire application stack (UI, API, and Database) runs in isolated Docker containers, communicating across a custom Docker network.
-* **CORS Configuration:** Securely handles cross-origin requests between the Next.js client and the Spring Boot server.
+* **RESTful API & Server Routes:** The Spring Boot API exposes a `/api/words/random` endpoint. The Next.js frontend utilizes a Server Route (`/app/api/words/random/route.ts`) to securely bridge requests across the internal Docker network.
+* **Production-Ready Containerization:** The entire application stack (UI, API, and Database) runs in isolated Docker containers. The frontend runs an optimized Next.js production build (`next build && next start`) bound to all network interfaces (`0.0.0.0`).
+* **Multi-Device / Mobile Play:** Because the UI is bound to `0.0.0.0` and uses relative API routing, any tablet, smartphone, or desktop connected to the same local Wi-Fi network can play the game without cross-origin or proxy errors.
+* **CORS Configuration:** Securely handles cross-origin requests and network tunneling between the Next.js client and the Spring Boot server.
 
 
 ## How to Run Locally
@@ -30,3 +31,5 @@ You don't need Node or Java installed on your machine to run this—just Docker.
 API random word: http://localhost:8080/api/words/random
 
 Game: http://localhost:3000
+
+Or if running on a different device access your IP adress and just add :3000 at the end
